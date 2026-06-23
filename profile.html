@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Личный кабинет - ВкусНота</title>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <section class="profile">
+        <div class="container">
+            <h1>Личный кабинет</h1>
+
+            <div class="profile__wrapper">
+                <div class="profile__sidebar">
+                    <button class="profile__menu-item active" onclick="showProfileTab('profile')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                        Профиль
+                    </button>
+                    <button class="profile__menu-item" onclick="showProfileTab('orders')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                        </svg>
+                        Мои заказы
+                    </button>
+                    <button class="profile__menu-item" onclick="showProfileTab('favorites')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                        Избранное
+                    </button>
+                    <button class="profile__menu-item logout" onclick="logout()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" />
+                            <line x1="21" y1="12" x2="9" y2="12" />
+                        </svg>
+                        Выйти
+                    </button>
+                </div>
+
+                <div class="profile__content">
+                    <div id="profile-section" class="profile__section active">
+                        <h2>Профиль</h2>
+                        <form id="profile-form" class="profile__form">
+                            <label>ФИО</label>
+                            <input type="text" id="profile-full-name" required>
+
+                            <label>Адрес электронной почты</label>
+                            <div class="profile__form-actions">
+                                <input type="email" id="profile-email" disabled>
+                                <button type="button" onclick="enableField('profile-email', this)">Изменить</button>
+                            </div>
+
+                            <label>Номер телефона</label>
+                            <div class="profile__form-actions">
+                                <input type="tel" id="profile-phone" disabled>
+                                <button type="button" onclick="enableField('profile-phone', this)">Изменить</button>
+                            </div>
+
+                            <button type="submit" class="profile__save">Сохранить данные</button>
+                        </form>
+                    </div>
+
+                    <div id="orders-section" class="profile__section">
+                        <h2>Мои заказы</h2>
+                        <div class="profile__orders" id="orders-list"></div>
+                    </div>
+
+                    <div id="favorites-section" class="profile__section">
+                        <h2>Избранное</h2>
+                        <div class="profile__favorites" id="favorites-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script src="main.js"></script>
+    <script src="profile.js"></script>
+    <script src="search.js"></script>
+</body>
+
+</html>

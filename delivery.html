@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=fbac2805-3719-4197-8c95-b3166592c86e&lang=ru_RU"
+        type="text/javascript"></script>
+    <title>ВкусНота – Доставка</title>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <section class="delivery">
+        <div class="container">
+            <h1>Доставка</h1>
+            <p class="delivery__subtitle">Бережно доставим свежесть и ароматы в любую точку России</p>
+
+            <h2 class="delivery__section-title">Способы доставки</h2>
+
+            <div class="delivery-methods">
+                <div class="delivery-card">
+                    <div class="delivery-card__header">
+                        <img src="images/deliver-icon.svg" alt="">
+                        <span>Курьером по Москве</span>
+                    </div>
+                    <div class="delivery-card__body">
+                        <p><strong>Срок:</strong> 1–2 дня</p>
+                        <p><strong>Стоимость:</strong> 350 ₽ (бесплатно от 2000 ₽)</p>
+                    </div>
+                </div>
+
+                <div class="delivery-card">
+                    <div class="delivery-card__header">
+                        <img src="images/box-icon.svg" alt="">
+                        <span>СДЭК / Почта России</span>
+                    </div>
+                    <div class="delivery-card__body">
+                        <p><strong>Срок:</strong> 3–7 дней</p>
+                        <p><strong>Стоимость:</strong> от 290 ₽ (по тарифам службы)</p>
+                    </div>
+                </div>
+
+                <div class="delivery-card">
+                    <div class="delivery-card__header">
+                        <img src="images/address-icon.svg" alt="">
+                        <span>Самовывоз</span>
+                    </div>
+                    <div class="delivery-card__body">
+                        <p><strong>Адрес:</strong> ул. Пятницкая, 28с2</p>
+                        <p><strong>График:</strong> Пн–Вс 10:00–19:00</p>
+                        <p><strong>Стоимость:</strong> Бесплатно</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="delivery__section-title">Как это работает:</h2>
+
+            <div class="delivery-steps">
+                <div class="step">
+                    <p>1. Оформляете заказ на сайте</p>
+                </div>
+                <img class="step-arrow" src="images/arrow-down.svg" alt="">
+                <div class="step">
+                    <p>2. Мы комплектуем и упаковываем в течение 24 ч</p>
+                </div>
+                <img class="step-arrow" src="images/arrow-down.svg" alt="">
+                <div class="step">
+                    <p>3. Курьер или транспортная служба доставляет до двери</p>
+                </div>
+            </div>
+
+            <h2 class="delivery__section-title">Оплата и гарантия</h2>
+
+            <div class="delivery-info">
+                <p><span class="label-orange">Оплата:</span> Картой онлайн, СБП, наличными при получении</p>
+                <p><span class="label-mustard">Возврат:</span> Принимаем в течение 14 дней, если упаковка не вскрыта</p>
+                <p><span class="label-green">Гарантия:</span> Если специи повредились в пути — заменим или вернём деньги
+                    без лишних вопросов</p>
+            </div>
+
+            <h2 class="delivery__section-title">Где нас найти</h2>
+            <div id="map" style="width: 100%; height: 400px; border-radius: 12px; margin: 20px 0 40px 0;"></div>
+        </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script src="main.js"></script>
+    <script src="search.js"></script>
+    
+    <script>
+        ymaps.ready(initMap);
+        
+        function initMap() {
+            const myMap = new ymaps.Map("map", {
+                center: [55.741033, 37.626681],
+                zoom: 16
+            });
+            
+            const placemark = new ymaps.Placemark([55.741033, 37.626681], {
+                hintContent: 'ВкусНота',
+                balloonContent: `
+                    <div style="padding: 10px;">
+                        <h3 style="margin: 0 0 8px 0;">ВкусНота</h3>
+                        <p style="margin: 4px 0;">📍 ул. Пятницкая, 28с2</p>
+                        <p style="margin: 4px 0;">🕐 Пн–Вс 10:00–19:00</p>
+                    </div>
+                `
+            }, {
+                preset: 'islands#brownFoodIcon'
+            });
+            
+            myMap.geoObjects.add(placemark);
+        }
+    </script>
+</body>
+
+</html>

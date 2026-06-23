@@ -1,0 +1,77 @@
+<header>
+    <div class="container">
+        <div class="header-left">
+            <a href="index.html"><img class="logo" src="images/logo.svg" alt=""></a>
+        </div>
+        <div class="header-right">
+            <div class="search-wrapper">
+                <div class="search">
+                    <input type="text" id="search-input" placeholder="Поиск...">
+                    <div class="search__button">
+                        <button id="search-btn"><img src="images/search-icon.svg" alt=""></button>
+                    </div>
+                </div>
+                <div id="search-dropdown"></div>
+            </div>
+            <button class="user-btn" id="user-btn" onclick="handleUserClick()">
+                <img src="images/user-icon.svg" alt="Профиль">
+            </button>
+            <div class="cart-wrapper">
+                <button class="cart-btn" id="cart-btn">
+                    <img src="images/basket-icon.svg" alt="Корзина" class="basket-icon">
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <div class="cart-dropdown" id="cart-dropdown">
+                    <div class="cart-dropdown__header">
+                        <h3>Корзина</h3>
+                    </div>
+                    <div class="cart-dropdown__items" id="cart-items"></div>
+                    <div class="cart-dropdown__empty" id="cart-empty">
+                        <p>Корзина пуста</p>
+                    </div>
+                    <div class="cart-dropdown__footer" id="cart-footer" style="display: none;">
+                        <div class="cart-dropdown__total">
+                            <span>Итого:</span>
+                            <span id="cart-total">0 ₽</span>
+                        </div>
+                        <div class="cart-dropdown__count">
+                            <span id="cart-items-count">0 товаров</span>
+                        </div>
+                        <button class="cart-dropdown__checkout">Оформить заказ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal" id="auth-modal">
+        <div class="modal__content">
+            <button class="modal__close" onclick="closeModal('auth-modal')">✕</button>
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="login-tab" onclick="switchAuthTab('login')">Авторизация</button>
+                <button class="auth-tab" id="register-tab" onclick="switchAuthTab('register')">Регистрация</button>
+            </div>
+            <div class="modal__error" id="auth-error"></div>
+            <form id="login-form">
+                <input type="email" id="login-email" placeholder="Введите ваш Email" required>
+                <input type="password" id="login-password" placeholder="Введите пароль" required>
+                <button type="submit" class="modal__submit">Войти</button>
+            </form>
+            <form id="register-form" style="display: none;">
+                <input type="text" id="register-name" placeholder="Введите ваше ФИО" required>
+                <input type="email" id="register-email" placeholder="Введите ваш Email" required>
+                <input type="tel" id="register-phone" placeholder="Введите номер телефона">
+                <input type="password" id="register-password" placeholder="Введите пароль (мин. 6 символов)" required>
+                <button type="submit" class="modal__submit">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+</header>
+<div class="navbar">
+    <div class="container">
+        <a href="catalog.html">Каталог</a>
+        <a href="recipes.html">Рецепты</a>
+        <a href="delivery.html">Доставка</a>
+        <a href="reviews.html">Отзывы</a>
+        <a href="#footer-placeholder">Контакты</a>
+    </div>
+</div>

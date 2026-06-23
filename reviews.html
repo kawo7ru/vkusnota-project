@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы - ВкусНота</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <section class="reviews">
+        <div class="container">
+            <h1>Отзывы</h1>
+
+            <div class="reviews-summary">
+                <div class="reviews-summary__total">
+                    <p class="reviews-summary__score">Общая оценка: <span>0</span> из 5</p>
+                    <p class="reviews-summary__count">На основе <span>0</span> отзывов</p>
+                </div>
+
+                <div class="reviews-summary__bars" id="rating-bars"></div>
+            </div>
+
+            <div class="reviews-list" id="reviews-list"></div>
+
+            <button class="show-more" id="show-more">Показать ещё</button>
+
+            <div class="review-form">
+                <div class="review-form__header">
+                    <div>
+                        <h3>Оставить отзыв</h3>
+                        <p>Поделитесь впечатлениями о наших специях</p>
+                    </div>
+                    <div class="review-form__stars" id="form-stars">
+                        <span data-value="1">☆</span>
+                        <span data-value="2">☆</span>
+                        <span data-value="3">☆</span>
+                        <span data-value="4">☆</span>
+                        <span data-value="5">☆</span>
+                    </div>
+                </div>
+
+                <div class="review-form__inputs">
+                    <div class="review-form__row">
+                        <select class="review-form__select" id="review-product-select">
+                            <option value="" disabled selected>Выберите товар</option>
+                        </select>
+                    </div>
+                    <textarea placeholder="Напишите свой отзыв о товаре" class="review-form__textarea"></textarea>
+                    <button class="review-form__submit">Отправить</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script src="main.js"></script>
+    <script src="reviews.js"></script>
+    <script src="search.js"></script>
+</body>
+
+</html>

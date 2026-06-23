@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Админ-панель - ВкусНота</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #CE6C41;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .tab-btn.active {
+            color: #CE6C41;
+            border-bottom: 3px solid #CE6C41;
+            margin-bottom: -2px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .admin__table {
+            width: 100%;
+            margin-top: 30px;
+            border-collapse: collapse;
+        }
+
+        .admin__table th,
+        .admin__table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .admin__table th {
+            background: #f5f5f5;
+        }
+
+        .admin__form input,
+        .admin__form textarea,
+        .admin__form select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .admin__form textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .admin__buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .admin__buttons button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #save-btn,
+        #save-recipe-btn {
+            background: #CE6C41;
+            color: white;
+        }
+
+        #cancel-btn,
+        #cancel-recipe-btn {
+            background: #ccc;
+        }
+
+        .admin-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        .admin-section h3 {
+            margin-top: 0;
+            color: #CE6C41;
+        }
+
+        .admin-block-item {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+        }
+
+        .admin-block-item h4 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+
+        .admin-block-item select,
+        .admin-block-item input,
+        .admin-block-item textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .admin-block-item textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+
+        .order-card,
+        .admin-review-card {
+            border: 2px solid #CE6C41;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: white;
+        }
+
+        .order-card__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .order-card__number {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .order-card__user {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 3px;
+        }
+
+        .order-card__date {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .order-card__status select {
+            padding: 8px 16px;
+            border: 2px solid #CE6C41;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            background: white;
+        }
+
+        .order-card__items {
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+            margin-bottom: 10px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            font-size: 14px;
+        }
+
+        .order-card__total {
+            text-align: right;
+            font-size: 18px;
+            font-weight: 700;
+            color: #CE6C41;
+        }
+
+        .status-pending {
+            background: #FFE4B5;
+            color: #CE6C41;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status-processing {
+            background: #E6F3FF;
+            color: #0066CC;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status-completed {
+            background: #6B7F4A;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status-cancelled {
+            background: #FFE0E0;
+            color: #CC0000;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .admin-review-card__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .admin-review-card__author {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .admin-review-card__date {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .admin-review-card__product {
+            font-size: 14px;
+            color: #CE6C41;
+            margin-bottom: 8px;
+        }
+
+        .admin-review-card__rating {
+            color: #FFB800;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .admin-review-card__text {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .admin-review-card__actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .admin-review-card__actions button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .delete-review-btn,
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .delete-review-btn:hover,
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+
+        .edit-btn {
+            background: #3498db;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .edit-btn:hover {
+            background: #2980b9;
+        }
+
+        .view-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: white;
+        }
+
+        .view-card h3 {
+            margin-top: 0;
+            color: #CE6C41;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .view-card .view-description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .view-card table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .view-card table th,
+        .view-card table td {
+            padding: 8px;
+            border: 1px solid #ddd;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .view-card table th {
+            background: #f5f5f5;
+            font-weight: 600;
+        }
+
+        .view-card .refresh-btn {
+            background: #CE6C41;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .view-card .refresh-btn:hover {
+            background: #b55a35;
+        }
+
+        .view-card .no-data {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+        }
+
+        .add-form {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .add-form h3 {
+            margin-top: 0;
+            color: #CE6C41;
+        }
+
+        .add-form input,
+        .add-form select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .add-form button {
+            background: #CE6C41;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin">
+        <h1>Админ-панель</h1>
+
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="orders">Заказы</button>
+            <button class="tab-btn" data-tab="products">Товары</button>
+            <button class="tab-btn" data-tab="recipes">Рецепты</button>
+            <button class="tab-btn" data-tab="reviews">Отзывы</button>
+            <button class="tab-btn" data-tab="categories">Категории</button>
+            <button class="tab-btn" data-tab="favorites">Избранное</button>
+            <button class="tab-btn" data-tab="order-items">Позиции заказов</button>
+            <button class="tab-btn" data-tab="users">Пользователи</button>
+            <button class="tab-btn" data-tab="views">Представления</button>
+            <button class="tab-btn" data-tab="homepage">Главная страница</button>
+            <button class="tab-btn" data-tab="database">База данных</button>
+        </div>
+
+        <div id="tab-orders" class="tab-content active">
+            <h2>Все заказы</h2>
+            <div id="admin-orders-list"></div>
+        </div>
+
+        <div id="tab-products" class="tab-content">
+            <div class="admin__form">
+                <h2 id="form-title">Добавить товар</h2>
+                <input type="hidden" id="product-id">
+                <input type="text" id="product-name" placeholder="Название">
+                <input type="number" id="product-price" placeholder="Цена (₽)">
+                <input type="text" id="product-weight" placeholder="Вес (например: 50 г)">
+                <input type="text" id="product-origin" placeholder="Происхождение">
+                <input type="text" id="product-packaging" placeholder="Упаковка">
+                <textarea id="product-composition" placeholder="Состав"></textarea>
+                <input type="text" id="product-shelf-life" placeholder="Срок годности">
+                <input type="file" id="product-image-file" accept="image/*">
+                <input type="hidden" id="product-image">
+                <div id="image-preview" style="margin-bottom: 10px;"></div>
+                <select id="product-category">
+                    <option value="">Выберите категорию</option>
+                </select>
+                <textarea id="product-description" placeholder="Описание"></textarea>
+                <div class="admin__buttons">
+                    <button id="save-btn">Сохранить</button>
+                    <button id="cancel-btn" style="display:none;">Отмена</button>
+                </div>
+            </div>
+
+            <table class="admin__table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Цена</th>
+                        <th>Категория</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="products-table"></tbody>
+            </table>
+        </div>
+
+        <div id="tab-recipes" class="tab-content">
+            <div class="admin__form">
+                <h2 id="recipe-form-title">Добавить рецепт</h2>
+                <input type="hidden" id="recipe-id">
+                <input type="text" id="recipe-title" placeholder="Название рецепта">
+                <select id="recipe-category">
+                    <option value="breakfast">Завтрак</option>
+                    <option value="dinner">Ужин</option>
+                    <option value="baking">Выпечка</option>
+                </select>
+                <input type="text" id="recipe-time" placeholder="Время готовки (например: 25 минут)">
+                <select id="recipe-difficulty">
+                    <option value="easy">Лёгкая</option>
+                    <option value="medium">Средняя</option>
+                    <option value="hard">Сложная</option>
+                </select>
+                <input type="number" id="recipe-servings" placeholder="Количество порций">
+                <textarea id="recipe-description" placeholder="Краткое описание"></textarea>
+                <input type="file" id="recipe-image-file" accept="image/*">
+                <input type="hidden" id="recipe-image">
+                <div id="recipe-image-preview" style="margin-bottom: 10px;"></div>
+
+                <h3>Ингредиенты</h3>
+                <div id="ingredients-list"></div>
+                <button type="button" id="add-ingredient-btn">+ Добавить ингредиент</button>
+
+                <h3 style="margin-top: 20px;">Шаги приготовления</h3>
+                <div id="steps-list"></div>
+                <button type="button" id="add-step-btn">+ Добавить шаг</button>
+
+                <div class="admin__buttons" style="margin-top: 20px;">
+                    <button id="save-recipe-btn">Сохранить рецепт</button>
+                    <button id="cancel-recipe-btn" style="display:none;">Отмена</button>
+                </div>
+            </div>
+
+            <table class="admin__table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Категория</th>
+                        <th>Время</th>
+                        <th>Сложность</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="recipes-table"></tbody>
+            </table>
+        </div>
+
+        <div id="tab-reviews" class="tab-content">
+            <h2>Все отзывы</h2>
+            <div id="admin-reviews-list"></div>
+        </div>
+
+        <div id="tab-categories" class="tab-content">
+            <h2>Категории товаров</h2>
+            <div class="add-form">
+                <h3>Добавить категорию</h3>
+                <input type="hidden" id="category-id">
+                <input type="text" id="category-name" placeholder="Название категории">
+                <button id="save-category-btn">Сохранить</button>
+                <button id="cancel-category-btn"
+                    style="display:none; background:#ccc; color:#333; padding:10px 20px; border:none; border-radius:6px; cursor:pointer;">Отмена</button>
+            </div>
+            <table class="admin__table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="categories-table"></tbody>
+            </table>
+        </div>
+
+        <div id="tab-favorites" class="tab-content">
+            <h2>Избранное пользователей</h2>
+            <table class="admin__table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Пользователь</th>
+                        <th>Товар</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="favorites-table"></tbody>
+            </table>
+        </div>
+
+        <div id="tab-order-items" class="tab-content">
+            <h2>Позиции заказов</h2>
+            <table class="admin__table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Заказ №</th>
+                        <th>Пользователь</th>
+                        <th>Товар</th>
+                        <th>Кол-во</th>
+                        <th>Цена</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="order-items-table"></tbody>
+            </table>
+        </div>
+
+        <div id="tab-users" class="tab-content">
+            <h2>Пользователи</h2>
+            <table class="admin__table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>ФИО</th>
+                        <th>Email</th>
+                        <th>Телефон</th>
+                        <th>Дата регистрации</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="users-table"></tbody>
+            </table>
+        </div>
+
+        <div id="tab-views" class="tab-content">
+            <h2>Представления (запросы)</h2>
+
+            <div class="view-card">
+                <h3>1. Все специи в наличии</h3>
+                <p class="view-description">Показывает все товары с их категориями</p>
+                <button class="refresh-btn" onclick="loadView(1)">Обновить</button>
+                <div id="view-1-content">
+                    <p class="no-data">Нажмите "Обновить"</p>
+                </div>
+            </div>
+
+            <div class="view-card">
+                <h3>2. Специи по категории</h3>
+                <p class="view-description">Фильтрация товаров по категории</p>
+                <select id="view-2-category"
+                    style="padding:8px; border:1px solid #ddd; border-radius:4px; margin-bottom:10px;">
+                    <option value="">Выберите категорию</option>
+                </select>
+                <button class="refresh-btn" onclick="loadView(2)">Показать</button>
+                <div id="view-2-content">
+                    <p class="no-data">Выберите категорию и нажмите "Показать"</p>
+                </div>
+            </div>
+
+            <div class="view-card">
+                <h3>3. Специи из определённой страны</h3>
+                <p class="view-description">Фильтрация товаров по стране происхождения</p>
+                <input type="text" id="view-3-country" placeholder="Например: Индия"
+                    style="padding:8px; border:1px solid #ddd; border-radius:4px; margin-bottom:10px; width:300px;">
+                <button class="refresh-btn" onclick="loadView(3)">Показать</button>
+                <div id="view-3-content">
+                    <p class="no-data">Введите страну и нажмите "Показать"</p>
+                </div>
+            </div>
+
+            <div class="view-card">
+                <h3>4. Специи для определённой кухни</h3>
+                <p class="view-description">Поиск специй по кухне (в описании)</p>
+                <input type="text" id="view-4-cuisine" placeholder="Например: грузинская"
+                    style="padding:8px; border:1px solid #ddd; border-radius:4px; margin-bottom:10px; width:300px;">
+                <button class="refresh-btn" onclick="loadView(4)">Показать</button>
+                <div id="view-4-content">
+                    <p class="no-data">Введите название кухни и нажмите "Показать"</p>
+                </div>
+            </div>
+
+            <div class="view-card">
+                <h3>5. Заказы за последнюю неделю</h3>
+                <p class="view-description">Все заказы, оформленные за последние 7 дней</p>
+                <button class="refresh-btn" onclick="loadView(5)">Обновить</button>
+                <div id="view-5-content">
+                    <p class="no-data">Нажмите "Обновить"</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-homepage" class="tab-content">
+            <h2>Редактирование главной страницы</h2>
+
+            <div class="admin-section">
+                <h3>Популярные товары</h3>
+                <p style="color: #666; font-size: 14px;">Выберите товары для отображения в блоке "Популярные товары"</p>
+                <div id="admin-popular"></div>
+            </div>
+
+            <div class="admin-section">
+                <h3>Новинки</h3>
+                <p style="color: #666; font-size: 14px;">Выберите товары для отображения в блоке "Новинки"</p>
+                <div id="admin-new"></div>
+            </div>
+
+            <div class="admin-section">
+                <h3>Акции и скидки</h3>
+                <p style="color: #666; font-size: 14px;">Редактируйте текст акций и промокоды</p>
+                <div id="admin-discounts"></div>
+            </div>
+        </div>
+
+        <div id="tab-database" class="tab-content">
+            <h2>Таблицы базы данных</h2>
+            <p style="color: #666; margin-bottom: 20px;">Нажмите на таблицу для просмотра и редактирования данных</p>
+            <div id="tables-list"></div>
+
+        </div>
+
+        <div id="tab-view-data" class="tab-content">
+            <h2 id="view-data-title">Просмотр данных</h2>
+            <button onclick="closeViewData()"
+                style="margin-bottom: 20px; padding: 10px 20px; background: #ccc; border: none; border-radius: 6px; cursor: pointer;">←
+                Назад</button>
+            <div id="view-data-container"></div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+    <script src="admin-homepage.js"></script>
+</body>
+
+</html>
